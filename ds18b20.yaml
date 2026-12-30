@@ -1,0 +1,9 @@
+# 单个 DS18B20，DQ 与 3V3 之间需要 4.7 kΩ 上拉电阻。
+one_wire:
+  - platform: gpio
+    pin: GPIO23
+
+sensor:
+  - platform: dallas_temp
+    name: "DS18B20 Temperature"
+    update_interval: 10s

@@ -1,0 +1,28 @@
+esphome:
+  name: air-monitor
+  friendly_name: "室内空气"
+
+esp32:
+  board: esp32dev
+  flash_size: 8MB
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: !secret air_monitor_api_key
+
+ota:
+  - platform: esphome
+    encryption:
+
+# 编译时将本机 secrets.yaml 中的 2.4 GHz Wi-Fi 凭据写入固件。
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+packages:
+  scd40: !include scd40.yaml
+  ds18b20: !include ds18b20.yaml

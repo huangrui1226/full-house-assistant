@@ -1,0 +1,19 @@
+# 追加到 ESPHome 新建的 ESP32 设备配置末尾，保留向导生成的其他设置。
+# SCD40 → ESP32：GND → GND，VCC → 3V3，SCL → D22，SDA → D21。
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+  scan: true
+  frequency: 50kHz
+
+sensor:
+  - platform: scd4x
+    address: 0x62
+    measurement_mode: periodic
+    update_interval: 10s
+    co2:
+      name: "CO2"
+    temperature:
+      name: "Temperature"
+    humidity:
+      name: "Humidity"
